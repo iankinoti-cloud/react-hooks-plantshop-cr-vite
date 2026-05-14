@@ -1,49 +1,90 @@
-# Phase 2 Code Challenge: Plantsy
-
-## Demo
-
-Use this gif as an example of how the app should work.
+orts # 🌿 Plantsy — Your Plant Store Admin Dashboard
 
 ![Demo GIF](./demo.gif)
 
-## Instructions
+---
 
-Welcome to Plantsy! You've been tasked with building out some features for the
-admin side of a plant store. The designers have put together the components and
-CSS. Now it's up to you to bring the features to life by adding stateful logic
-as well as persisting data to the backend via our API.
+## 🤔 What Even Is This?
 
-Your job will be to make our app work according to the user stories you will
-find the [Deliverables](#Deliverables) section.
+Imagine you own a plant shop. You've got dozens of plants — aloes, monsteras, ZZ plants, you name it. Now imagine you need a simple website where you (the admin/owner) can:
 
-## Setup
+- **See all your plants** at a glance
+- **Add new plants** when new stock arrives
+- **Mark a plant as "sold out"** when it's gone
+- **Search for a specific plant** by name without scrolling forever
 
-1. Run `npm install` in your terminal.
-2. Run `npm run server`. This will run your backend on port `6001`.
-3. In a new terminal, run `npm run dev`.
+That's exactly what **Plantsy** is. It's a React-powered admin panel for a plant store. It talks to a small local backend (think of it as a mini-database running on your laptop) to save and fetch plant data.
 
-Make sure to open [http://localhost:6001/plants](http://localhost:6001/plants)
-in the browser to verify that your backend is working before you proceed!
+---
 
-## Endpoints
+## 🧠 The Big Idea (Feynman Style)
 
-The base URL for your backend is: `http://localhost:6001`
+React is just JavaScript that knows how to **watch for changes and update what you see on screen automatically**. When you add a plant via the form, React doesn't reload the whole page — it just updates the list. When you search, it filters the list in real time as you type. That's the magic of **React Hooks** (`useState`, `useEffect`) — they let us keep track of data (state) and react to changes without headaches.
 
-## Deliverables
+The backend? It's powered by **json-server**, which turns a simple `db.json` file into a fake REST API in seconds. Perfect for learning and building without needing a full server setup.
 
-As a user:
+---
 
-1. When the app starts, I can see all plants.
-2. I can add a new plant to the page by submitting the form.
-3. I can mark a plant as "sold out".
-4. I can search for plants by their name and see a filtered list of plants.
+## 🛠️ How to Get It Running (Step by Step)
 
-### Endpoints for Core Deliverables
+You'll need **Node.js** installed. If you don't have it, [download it here](https://nodejs.org/).
 
-#### GET /plants
+### 1. Install dependencies
 
-Example Response:
+```bash
+npm install
+```
 
+> This downloads all the libraries the project needs. You only have to do this once.
+
+### 2. Start the backend (your mini-database)
+
+```bash
+npm run server
+```
+
+> This starts a local server at **http://localhost:6001**. It reads from `db.json` and acts like a real API.
+
+### 3. Start the frontend (the actual React app)
+
+Open a **new terminal tab/window**, then run:
+
+```bash
+npm run dev
+```
+
+> This starts the React app, usually at **http://localhost:5173**.
+
+### ✅ Quick sanity check
+
+Before using the app, open this in your browser:
+
+👉 [http://localhost:6001/plants](http://localhost:6001/plants)
+
+You should see a list of plants in JSON format. If you do — you're good to go!
+
+---
+
+## 🌱 What Can You Do in the App?
+
+| Feature | What it does |
+|---|---|
+| **View All Plants** | When the app loads, it fetches all plants from the backend and shows them |
+| **Add a New Plant** | Fill in the name, image URL, and price — hit submit and it appears instantly |
+| **Mark as Sold Out** | Click the button on a plant card to toggle its stock status |
+| **Search** | Type a plant name in the search bar to filter the list in real time |
+
+---
+
+## 🔌 API Reference (How the App Talks to the Backend)
+
+The backend base URL is: `http://localhost:6001`
+
+### `GET /plants` — Fetch all plants
+
+Returns a list of all plants stored in the database.
+
+**Example response:**
 ```json
 [
   {
@@ -61,33 +102,80 @@ Example Response:
 ]
 ```
 
-#### POST `/plants`
+---
 
-Required Headers:
+### `POST /plants` — Add a new plant
 
+Sends a new plant to the backend to be saved.
+
+**Required header:**
 ```js
-{
-  "Content-Type": "application/json"
-}
+{ "Content-Type": "application/json" }
 ```
 
-Request Object:
-
+**What you send (request body):**
 ```json
 {
-  "name": "string",
-  "image": "string",
-  "price": number
+  "name": "Monstera",
+  "image": "./images/monstera.jpg",
+  "price": 19.99
 }
 ```
 
-Example Response:
-
+**What you get back:**
 ```json
 {
-  "id": 1,
-  "name": "Aloe",
-  "image": "./images/aloe.jpg",
-  "price": 15.99
+  "id": 3,
+  "name": "Monstera",
+  "image": "./images/monstera.jpg",
+  "price": 19.99
 }
 ```
+
+---
+
+## 📁 Project Structure (What's Where)
+
+```
+plantsy/
+├── db.json                  # Your fake database (json-server reads this)
+├── public/images/           # Plant images
+├── src/
+│   ├── components/
+│   │   ├── App.jsx          # Root component — holds all the state
+│   │   ├── Header.jsx       # Top navbar
+│   │   ├── PlantPage.jsx    # Main page layout
+│   │   ├── PlantList.jsx    # Renders the list of plant cards
+│   │   ├── PlantCard.jsx    # Individual plant card (name, price, stock button)
+│   │   ├── NewPlantForm.jsx # Form to add a new plant
+│   │   └── Search.jsx       # Search input bar
+│   └── main.jsx             # Entry point — mounts React to the DOM
+└── package.json             # Project config & scripts
+```
+
+---
+
+## 🧪 Running Tests
+
+```bash
+npm test
+```
+
+Tests are written with **React Testing Library** and live in `src/__tests__/`. They cover:
+- Displaying all plants
+- Adding a new plant
+- Filtering by stock status
+- Searching by name
+
+---
+
+## 💡 Technologies Used
+
+- **React** (with Hooks) — UI & state management
+- **Vite** — Super fast dev server & bundler
+- **json-server** — Lightweight fake REST API
+- **React Testing Library** — Component testing
+
+---
+
+> Built with 🌱 and React Hooks. Feel free to fork, clone, and make it your own.
