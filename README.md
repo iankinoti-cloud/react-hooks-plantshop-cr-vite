@@ -1,12 +1,12 @@
-orts # 🌿 Plantsy — Your Plant Store Admin Dashboard
+# Plantsy - Your Plant Store Admin Dashboard
 
 ![Demo GIF](./demo.gif)
 
 ---
 
-## 🤔 What Even Is This?
+## What Even Is This?
 
-Imagine you own a plant shop. You've got dozens of plants — aloes, monsteras, ZZ plants, you name it. Now imagine you need a simple website where you (the admin/owner) can:
+Imagine you own a plant shop. You've got dozens of plants - aloes, monsteras, ZZ plants, you name it. Now imagine you need a simple website where you (the admin/owner) can:
 
 - **See all your plants** at a glance
 - **Add new plants** when new stock arrives
@@ -17,15 +17,15 @@ That's exactly what **Plantsy** is. It's a React-powered admin panel for a plant
 
 ---
 
-## 🧠 The Big Idea (Feynman Style)
+## The Big Idea (Feynman Style)
 
-React is just JavaScript that knows how to **watch for changes and update what you see on screen automatically**. When you add a plant via the form, React doesn't reload the whole page — it just updates the list. When you search, it filters the list in real time as you type. That's the magic of **React Hooks** (`useState`, `useEffect`) — they let us keep track of data (state) and react to changes without headaches.
+React is just JavaScript that knows how to **watch for changes and update what you see on screen automatically**. When you add a plant via the form, React doesn't reload the whole page - it just updates the list. When you search, it filters the list in real time as you type. That's the magic of **React Hooks** (`useState`, `useEffect`) - they let us keep track of data (state) and react to changes without headaches.
 
 The backend? It's powered by **json-server**, which turns a simple `db.json` file into a fake REST API in seconds. Perfect for learning and building without needing a full server setup.
 
 ---
 
-## 🛠️ How to Get It Running (Step by Step)
+## How to Get It Running (Step by Step)
 
 You'll need **Node.js** installed. If you don't have it, [download it here](https://nodejs.org/).
 
@@ -55,32 +55,32 @@ npm run dev
 
 > This starts the React app, usually at **http://localhost:5173**.
 
-### ✅ Quick sanity check
+### Quick sanity check
 
 Before using the app, open this in your browser:
 
-👉 [http://localhost:6001/plants](http://localhost:6001/plants)
+http://localhost:6001/plants
 
-You should see a list of plants in JSON format. If you do — you're good to go!
+You should see a list of plants in JSON format. If you do - you're good to go!
 
 ---
 
-## 🌱 What Can You Do in the App?
+## What Can You Do in the App?
 
 | Feature | What it does |
 |---|---|
 | **View All Plants** | When the app loads, it fetches all plants from the backend and shows them |
-| **Add a New Plant** | Fill in the name, image URL, and price — hit submit and it appears instantly |
+| **Add a New Plant** | Fill in the name, image URL, and price - hit submit and it appears instantly |
 | **Mark as Sold Out** | Click the button on a plant card to toggle its stock status |
 | **Search** | Type a plant name in the search bar to filter the list in real time |
 
 ---
 
-## 🔌 API Reference (How the App Talks to the Backend)
+## API Reference (How the App Talks to the Backend)
 
 The backend base URL is: `http://localhost:6001`
 
-### `GET /plants` — Fetch all plants
+### `GET /plants` - Fetch all plants
 
 Returns a list of all plants stored in the database.
 
@@ -104,7 +104,7 @@ Returns a list of all plants stored in the database.
 
 ---
 
-### `POST /plants` — Add a new plant
+### `POST /plants` - Add a new plant
 
 Sends a new plant to the backend to be saved.
 
@@ -134,7 +134,7 @@ Sends a new plant to the backend to be saved.
 
 ---
 
-## 📁 Project Structure (What's Where)
+## Project Structure (What's Where)
 
 ```
 plantsy/
@@ -142,20 +142,20 @@ plantsy/
 ├── public/images/           # Plant images
 ├── src/
 │   ├── components/
-│   │   ├── App.jsx          # Root component — holds all the state
+│   │   ├── App.jsx          # Root component - holds all the state
 │   │   ├── Header.jsx       # Top navbar
 │   │   ├── PlantPage.jsx    # Main page layout
 │   │   ├── PlantList.jsx    # Renders the list of plant cards
 │   │   ├── PlantCard.jsx    # Individual plant card (name, price, stock button)
 │   │   ├── NewPlantForm.jsx # Form to add a new plant
 │   │   └── Search.jsx       # Search input bar
-│   └── main.jsx             # Entry point — mounts React to the DOM
+│   └── main.jsx             # Entry point - mounts React to the DOM
 └── package.json             # Project config & scripts
 ```
 
 ---
 
-## 🧪 Running Tests
+## Running Tests
 
 ```bash
 npm test
@@ -169,13 +169,13 @@ Tests are written with **React Testing Library** and live in `src/__tests__/`. T
 
 ---
 
-## 💡 Technologies Used
+## Technologies Used
 
-- **React** (with Hooks) — UI & state management
-- **Vite** — Super fast dev server & bundler
-- **json-server** — Lightweight fake REST API
-- **React Testing Library** — Component testing
+- **React** (with Hooks) - UI & state management
+- **Vite** - Super fast dev server & bundler
+- **json-server** - Lightweight fake REST API
+- **React Testing Library** - Component testing
 
 ---
 
-> Built with 🌱 and React Hooks. Feel free to fork, clone, and make it your own.
+> Built with React Hooks. Feel free to fork, clone, and make it your own.
